@@ -1,0 +1,107 @@
+# Description of the concept of Zotion extension
+
+### Description of the search for attributed text
+We are searching parts of hyperlinked text in:
+1. TextBlock (Class: notion-selectable notion-text-block)
+2. ToggleList (Class: notion-selectable notion-toggle-block)
+3. BulletedList (Class: notion-selectable notion-bulleted_list-block)
+4. NumberedList (Class: notion-selectable notion-numbered_list-block)
+5. Quote (Class: notion-selectable notion-quote-block)
+6. Callout (Class: notion-selectable notion-callout-block)
+7. Heading1 (Class: notion-selectable notion-header-block)
+8. Heading2 (Class: notion-selectable notion-sub_header-block)
+9. Heading3 (Class: notion-selectable notion-sub_sub_header-block)
+10. ToggleHeading1 (Class: notion-selectable notion-header-block)
+11. ToggleHeading2 (Class: notion-selectable notion-sub_header-block)
+12. ToggleHeading3 (Class: notion-selectable notion-sub_sub_header-block)
+13. Table (Class: notion-selectable notion-table-block)
+
+Apply visual attributes to the relevant parts of the text using special format
+
+### Note
+
+* So, we are interested in hyperlinkes of the form: {linkWeHide}#{textAttributes}.{Tag}#
+* Alphabet of textAttributes is "0123456789aAbBcCdDeEfF"
+* Note:  a = A, b = B, c = C, d = D, e = E, f = F
+
+### Description of the format for specifying attributes in a hyperlink
+
+* [before]: link that must be hidden (need to make it non-clickable)
+* [0]. type: 0 -- text,  1 -- annotation-link, 2 -- annotation-content, 3 -- block, 4 -- divider, 5+ -- text
+* [1]: 
+* * if type in {0,1,2} then size: 0 -- tiny ... 8 -- normal ... F -- huge, empty -- default
+* * if type = 3 then radius: 0 -- 10px ... F -- 40px, empty -- default
+* * if type = 4 then width: 0 -- 1px  1 -- 1px... F -- 15px, empty -- default
+* [2]: 
+* * if type in {0,1,2} then text color: RRGGBB -- rgb() , empty -- default
+* * if type = 3 then background color: RRGGBBA -- rgba(), empty - default
+* * if type = 4 then divider color: RRGGBBA -- rgba(), empty - default
+* [3]: 
+* * if type in {0,1,2} then backgroundColor: RRGGBB -- rbg(), empty -- default
+* * if type = 3 then borderWidth: 0 -- 0px ... F -- 15px, empty -- default
+* [4]: 
+* * if type in {0,1,2} then textDecoration: 0 -- none, 1 -- underline, 2 -- overline, 3 -- line-through, 4 -- underline+overline, 5+ -- default, empty -- default
+* * if type = 3 then borderColor: RRGGBBA -- rgba(), empty - default
+* [5]: 
+* * if type in {0,1,2} then textDecorationColor: #xxxxxx, empty -- default
+*[6]: 
+* * if type in {0,1,2} then fontStyle: 0 -- normal, 1 -- italic, 2 -- oblique, 3+ -- default, empty -- normal
+* [7]: 
+* * if type in {0,1,2} then fontWeight: 0 -- normal, 1 -- bold, 2 -- lighter, 3 -- bolder, 4+ -- default, empty -- normal
+* [8]: 
+* * if type in {0,1,2} then letterSpacing: n -- (n - 5)px, empty -- default
+* [9]: 
+* * if type in {0,1,2} then wordSpacing: n -- (n - 5)px, empty -- defaul
+* [10]: 
+* * if type in {0,1,2} then lineHeight: 0 -- tiny ... 8 -- normal ... F -- huge, empty -- default
+* [11]: 
+* * if type in {0,1,2,3} then textAlign: 0 -- ltr, 1 -- middle, 2 -- rtl, 3+ -- default, empty -- default
+* [12]: 
+* * if type in {0,1,2,3} then vericalAlign: 0 -- top, 1 -- center, 2 -- bottom, 3+ -- default, empty -- default
+* [after]: 
+* * if type in {0,3,4} then nothing 
+* * if type in {1,2} then a tag in hex-format: "0" = 0, ... , "F" = 15, "10" = 16 , ...
+
+### Annotation description
+
+If the user hovers the cursor over the annotation-link, an annotation window appears on top of the page below:
+* a window with a small-scale text block (the text size is reduced). All types of formatting and TeX in "in-line equation" format are possible in the text block.
+
+Content for annotation: a text block on this page, starting text hyperlinked with "{link}/#2.............{Tag}#"
+
+We hide the annotation content as a standard Notion block.
+
+### Divider formatting description
+
+To format a divider, we look at the text block above it — specifically, for a hyperlink that describes the divider’s attributes.
+
+That text block is then removed from the DOM.
+
+### Exam mode description
+
+The user can hide all content under blur with the exception of formatted text.
+
+When hovering over a blur, the line around the cursor becomes visible.
+When clicking on the blur, it is completely removed for 30 seconds.
+
+### Examples
+
+* Example4Text_1: www.link.net/#0.8.aaffff.440000.1.ffaaff.0.1.6.9.0.0.0#
+* Example4Text_2: www.google.com/#0.a.ddaadd..4........#
+* Example4Text_2: www.google.com/#0.a.ddaadd..4........#
+* Example4Text_3: youtube.com/#0..ffaaaa..3..1.2...2..3# 
+* Example4Text_4: info.cern.ch/#0.a.aaddaa..0..2..f.f.1.1.2#
+
+* Example4Info_1: www.google.com/#1..aaaaff..........0.1# 
+* *     --> Note 1: [href=www.google.com/#2..aaaaff..........0.1#]  True only for positive numbers"
+
+* Example4Info_2: www.anylink.su/#1..ffffff..........0.2B# 
+* *     --> Note 27: [href=www.google.com/#2..aaaaff..........0.2B#] Remember the definition of $aleph_0$"
+
+* Example4Block_1: [callout] http://www.google.com/#3.2.aaffaaf..77bb772.1.1.......#
+* Example4Block_2: [callout] http://www.google.com/#3.f.ffaaaaf..bb77777.........#
+* Example4Block_3: [callout] http://www.google.com/#3.2.aafffff..2222220.........#
+* Example4Block_4: [quote] http://www.google.com/#3.a.aaaaff9.f.7777aa2.1.1.......#
+* Example4Block_5: [table cell] http://www.google.com/#3..aaffff1.f.ff2222a.1.1.......#
+
+* Example4Divider: http://www.google.com/#4.a.aaaaff9...........#
